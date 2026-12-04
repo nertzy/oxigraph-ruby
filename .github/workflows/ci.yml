@@ -39,7 +39,7 @@ jobs:
           # Clippy's build output is not the test jobs', so each keeps its own.
           cache-version: v1-lint
       - run: bin/rake standard cargo:fmt cargo:clippy
-      - uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: "**/*.md"
       - uses: jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e # v2.6.0
