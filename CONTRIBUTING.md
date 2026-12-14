@@ -28,6 +28,8 @@ The scripts in `bin/` are checked in. `bin/rake` and `bin/standardrb` are Bundle
 
 `Gemfile.lock` is not checked in, so the bundle resolves to the newest allowed gems. `Cargo.lock` is checked in, because it ships in the gem and pins what a source install compiles.
 
+The extension depends only on published crates.io releases of upstream `oxigraph` and its workspace crates. Do not point `Cargo.toml` at git revisions, `[patch.crates-io]` overrides, or vendored forks of upstream crates; fixes to Oxigraph belong upstream first.
+
 Add or update tests for behavior changes. Behavior is tested from Ruby, in `test/`. Pull requests should explain the problem, the chosen behavior, and any user-visible documentation changes.
 
 ## Releasing
