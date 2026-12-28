@@ -26,13 +26,13 @@ namespace :cargo do
 end
 
 desc "Lint the workflows and the Dependabot configuration"
-task(:jactionlint) { sh "jactionlint" }
+task(:arbitre) { sh "arbitre --strict-exit" }
 
 desc "Lint Markdown"
 task(:markdownlint) { sh %(npx --yes markdownlint-cli2@0.24.1 "**/*.md") }
 
 desc "Run every linter"
-task lint: %i[standard cargo:fmt cargo:clippy jactionlint markdownlint]
+task lint: %i[standard cargo:fmt cargo:clippy arbitre markdownlint]
 
 namespace :lint do
   desc "Apply the fixes every linter can make"
@@ -41,7 +41,7 @@ namespace :lint do
     # let it edit a checkout that has uncommitted changes.
     sh "cargo clippy --fix --allow-dirty --allow-staged --all-targets"
     sh "cargo fmt --all"
-    sh "jactionlint --fix"
+    sh "arbitre --fix"
     sh %(npx --yes markdownlint-cli2@0.24.1 --fix "**/*.md")
   end
 end
